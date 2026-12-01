@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08120f">
+<title>Campus Vision AI — Campus operations intelligence</title>
+
+<style>
+:root{--bg:#07120e;--pn:#0b1c15;--p2:#0f261d;--ln:#1c392d;--tx:#e5f4ea;--mu:#7da390;--g:#4ade80;--a:#f59e0b;--r:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.m{font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px;border-right:1px solid var(--ln);background:linear-gradient(180deg,var(--pn),var(--bg))}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:20px}.brand small{display:block;font:10px ui-monospace,monospace;color:var(--mu);letter-spacing:.1em}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--g);color:#032;display:grid;place-items:center;font-weight:800}
+aside h6{margin:18px 6px 8px;font:10px ui-monospace,monospace;letter-spacing:.14em;color:var(--mu)}
+.box{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--p2);font-size:12px;color:var(--mu)}.box b{display:block;color:var(--tx);font-size:13px}
+nav a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:9px;color:var(--mu);text-decoration:none;transition:.2s}
+nav a:hover,nav a.on{background:#123a2b;color:var(--g)}nav i{font:normal 10px ui-monospace,monospace}
+main{padding:18px clamp(14px,3vw,34px) 50px;max-width:1280px;width:100%}
+.top{display:flex;justify-content:space-between;color:var(--mu);margin-bottom:14px;font-size:13px}.top b{color:var(--tx)}
+section{margin-bottom:16px;scroll-margin-top:12px}
+.card{border:1px solid var(--ln);border-radius:16px;background:linear-gradient(160deg,var(--p2),var(--pn));padding:18px}
+.card h2{margin:4px 0 12px;font-size:18px;letter-spacing:-.01em}
+.up{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*90ms)}@keyframes up{to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(24px,3.4vw,34px);margin:6px 0;letter-spacing:-.02em}.hero p{color:var(--mu);margin:0 0 12px}
+.hero img{width:100%;max-height:230px;object-fit:contain;animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid var(--ln);border-radius:9px;padding:4px 10px;font-size:12px;background:var(--pn)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:7px;animation:pg 2s infinite}@keyframes pg{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 8px transparent}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats .card{padding:14px 16px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats small{color:var(--mu)}.stats .w{color:var(--a)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+button,.btn{font:inherit;font-weight:600;font-size:13px;color:var(--tx);background:var(--pn);border:1px solid var(--ln);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--g);transform:translateY(-1px)}button.pri{background:#14532d;border-color:var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ln)}#map{height:clamp(420px,56vw,640px);background:#0a1712}
+.leaflet-container{font:inherit}.ov{position:absolute;z-index:500;pointer-events:none}.ov>*{pointer-events:auto}
+.tag{padding:7px 12px;border:1px solid var(--ln);border-radius:10px;background:rgba(11,28,21,.92);font:11px ui-monospace,monospace;letter-spacing:.08em}
+.trk{width:236px;padding:12px 14px;border:1.5px solid var(--g);border-radius:12px;background:rgba(11,28,21,.94);transition:.3s;box-shadow:0 0 24px rgba(74,222,128,.15)}
+.trk.gap{border-color:var(--a)}.trk.lost{border-color:var(--r)}.trk h3{margin:2px 0 8px;font-size:18px}.trk p{margin:3px 0 0;font:11px ui-monospace,monospace;color:var(--mu)}
+.bar{height:4px;border-radius:4px;background:var(--ln)}.bar i{display:block;height:100%;width:90%;background:var(--g);transition:.25s}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:10px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.cm{position:relative;width:26px;height:26px;margin:-13px 0 0 -13px}.cm b{position:absolute;inset:7px;border-radius:50%;background:var(--g);border:2px solid #052e1a}
+.cm u{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--g);animation:pi 2.4s ease-out infinite}@keyframes pi{from{transform:scale(.5);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.cm span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:700 10px ui-monospace,monospace;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
+.cm.degraded b{background:var(--a)}.cm.degraded u{border-color:var(--a)}.cm.offline b{background:var(--r)}.cm.offline u{animation:none;opacity:0}
+.tm{width:30px;height:30px;margin:-15px 0 0 -15px;position:relative}.tm b{position:absolute;inset:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px var(--g)}
+.tm u{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--g);animation:sp 3s linear infinite}.tm.gap b{box-shadow:0 0 12px 3px var(--a)}.tm.gap u{border-color:var(--a)}@keyframes sp{to{transform:rotate(360deg)}}
+.tm span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:700 10px ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:4px;white-space:nowrap}
+path.route{stroke-dasharray:5 9;animation:da 1.4s linear infinite}@keyframes da{to{stroke-dashoffset:-28}}
+.list>div{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.list>div:first-child{border:0}.list .g{flex:1}.list small{display:block;color:var(--mu)}
+.pill{font:600 11px ui-monospace,monospace;padding:3px 9px;border-radius:99px;border:1px solid var(--ln)}.pill.online,.pill.linked,.pill.resolved{color:var(--g);border-color:var(--g)}.pill.degraded,.pill.review,.pill.ack{color:var(--a);border-color:var(--a)}.pill.offline,.pill.open{color:var(--r);border-color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font:10px ui-monospace,monospace;letter-spacing:.1em;color:var(--mu);text-align:left;padding:6px 8px}td{padding:9px 8px;border-top:1px solid var(--ln)}
+.ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--ln);animation:up .4s both}.ev:first-child{border:0}.ev .ic{width:28px;height:28px;border-radius:8px;background:#123a2b;display:grid;place-items:center;color:var(--g)}.ev time{margin-left:auto;color:var(--mu);font:11px ui-monospace,monospace}
+input[type=text]{flex:1;min-width:200px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit}
+#ans{margin-top:12px;padding:14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn);color:var(--mu)}#ans b{color:var(--g)}
+.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.arch>div{border:1px solid var(--ln);border-radius:12px;padding:12px;background:var(--pn)}.arch em{font:normal 11px ui-monospace,monospace;color:var(--g)}.arch b{display:block;margin:4px 0}.arch small{color:var(--mu)}
+#lap{display:none;width:100%;max-width:260px;border-radius:10px;margin-top:8px}#prev{display:none;width:100%;border-radius:10px;margin-top:8px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.hero,.grid2{grid-template-columns:1fr}.stats,.arch{grid-template-columns:repeat(2,1fr)}.trk{width:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-map-pane svg{z-index:200}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-bottom .leaflet-control{margin-bottom:12px}.leaflet-right .leaflet-control{margin-right:12px}
+.leaflet-marker-icon{display:block}.leaflet-overlay-pane svg{max-width:none!important}.leaflet-zoom-animated{transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:move}
+.leaflet-bar{border-radius:8px;overflow:hidden;border:1px solid var(--ln)}.leaflet-bar a{display:block;width:30px;height:30px;line-height:30px;text-align:center;background:var(--pn);color:var(--tx);text-decoration:none;font:700 16px system-ui}.leaflet-bar a+a{border-top:1px solid var(--ln)}
+.leaflet-tooltip{position:absolute;padding:2px 6px;background:rgba(0,0,0,.7);color:#fff;border-radius:4px;font:10px ui-monospace,monospace;pointer-events:none;white-space:nowrap}
+#map{background-color:#0a1712;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:48px 48px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+</style></head><body><a class="workspace-switch" href="../index.html" aria-label="Switch workspace">← All workspaces</a><style>.workspace-switch{position:fixed;z-index:2000;right:18px;top:14px;padding:9px 13px;border:1px solid #1c392d;border-radius:10px;background:rgba(11,28,21,.94);color:#4ade80;text-decoration:none;font:600 12px system-ui;box-shadow:0 8px 24px #0004}.workspace-switch:hover{border-color:#4ade80}@media(max-width:600px){.workspace-switch{top:8px;right:8px;padding:7px 9px;font-size:10px}}</style>
+<div class="app">
+<aside>
+ <div class="brand"><span class="logo">C✳</span><div><b>campus vision</b><small>AI · CAMPUS OPERATIONS</small></div></div>
+ <h6>WORKSPACE</h6><div class="box"><b>North Campus</b>Andhra University · Operations center</div>
+ <h6>OPERATIONS</h6>
+ <nav><a class="on" href="#overview">Operations overview<i>POC</i></a><a href="#cameras">Camera network<i id="nC">7</i></a><a href="#tracks">Track review</a><a href="#response">Response queue<i id="nQ"></i></a><a href="#events">Event timeline<i id="nE"></i></a><a href="#query">Ask Campus Vision</a><a href="#architecture">Architecture</a></nav>
+ <h6>SYSTEMS</h6><div class="m" id="sys" style="padding:0 6px"></div>
+ <div class="box" style="margin-top:18px"><b>◇ Privacy by design</b>People are tracked as anonymous tokens. No facial identification.</div>
+ <div class="box" style="margin-top:10px"><b>AM · Alex Morgan</b>Campus operations</div>
+</aside>
+<main>
+<div class="top"><span>North Campus / <b>Operations overview</b></span><span class="m" id="dt"></span></div>
+
+<section id="overview" class="card hero up"><div>
+ <div class="m"><span class="dot"></span>Campus pulse · <span id="modeTxt">simulated data</span></div>
+ <h1>Campus operations overview ✳</h1><p>A calm, connected view of what’s happening across campus.</p>
+ <div class="chips"><span id="hf"></span><span id="at"></span><span class="m">FEED AVAILABILITY <b id="fa" style="color:var(--g)"></b></span></div>
+ </div>
+ <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNhbXB1cyBjYW1lcmEgbmV0d29yayBvcmJpdCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KPGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YWRlODAiIHN0b3Atb3BhY2l0eT0iLjM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGFkZTgwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTMwIiByPSIxMjAiIGZpbGw9InVybCgjZykiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGFkZTgwIiBzdHJva2Utb3BhY2l0eT0iLjUiPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMzAiIHJ4PSIxNTAiIHJ5PSI3MCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA4Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjEzMCIgcng9IjEwMCIgcnk9IjQ2IiBzdHJva2UtZGFzaGFycmF5PSIzIDciLz48L2c+CjxnIGZpbGw9IiM0YWRlODAiPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTMwIiByPSI2Ii8+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTMwIiByPSI2Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iODQiIHI9IjUiLz48Y2lyY2xlIGN4PSIyNzAiIGN5PSIxNzYiIHI9IjUiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSI2MCIgcj0iNSIgZmlsbD0iI2Y1OWUwYiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNSIvPjwvZz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTMwIiByPSIxMSIgZmlsbD0iI2ZmZiI+PGFuaW1hdGVNb3Rpb24gZHVyPSI5cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIHBhdGg9Ik0wLDAgYTE1MCw3MCAwIDEsMSAwLC4wMSIvPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMzAiIHI9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMiI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iciIgdmFsdWVzPSIxNDszMCIgZHVyPSIyLjRzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9Im9wYWNpdHkiIHZhbHVlcz0iLjg7MCIgZHVyPSIyLjRzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvY2lyY2xlPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG93T1RnNU0yVXpNaTB4TUdaakxUUXdNekl0WW1ZeU1TMHdaV0U1WW1Zd05EUTNZVFVBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUlWR25MTURuRVJSSGVwaEI0WU1KWmNBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG8xWm1aaU5XSTFZeTAxTkRBNExUUXpOR1V0T1RkbFlTMHhNbUl3WVdabU9HTTJaVGRzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9Lc3RoWWdWYWRnSU5HeDU1TnVoYkZnQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnU1hZWDJHM010UnVuZi9RUEVwdDBuRTFPaGNjd2s3UjcwcWxvbmU1YkdLQ2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUxJQTNtOVdiQ0JYYWxxUlJBTENkem9BQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQjhadmNELzdGWEhvYlJTaWQwcG5FeGdlQ3kzVmlkRjJlV3RlUVBIRmVKb1pHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUVM4Wm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPakE1T0RrelpUTXlMVEV3Wm1NdE5EQXpNaTFpWmpJeExUQmxZVGxpWmpBME5EZGhOUzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakptT0RnME56TTVMV1F3T1RndE5HVXhNUzA1TVdWbUxUVTNOR014WW1FNVl6UmtPWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQkpkaGZZYmN5MUc2ZC85QThTbTNTY1RVNkZ4ekNUdEh2U3FXaWQ3bHNZb0tKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ1F2V00ra0dOY1pGblZXazRqdWhGaERMTUZkZmRXWjY3YXhkWkdlVURpa2FpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnTkxlWTdaU2dSWTNEZmNhMGYzeUR0NVdtOTZGaGgrL3ZDdEFYMjJGNTN2TjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUtwN0VqdHE3U29OcWVZZmZUd2pPZGVxaGlBYWFFK1BaTWpTL1BNWGdKVUdLWWdBY3V5blFrQTdOVW8reGFMQjgwOXFUVmhEZWNiRW1JbHl3czNMTUVNPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPgo=" alt="Illustrated campus camera network and connected anonymous track" onerror="this.style.display='none'"></section>
+
+<section class="stats up" style="--i:1">
+ <div class="card"><span class="m">Cameras online</span><b id="s1"></b><small id="s1b"></small></div>
+ <div class="card"><span class="m">Active tracks</span><b id="s2"></b><small>Anonymous, short-lived tokens</small></div>
+ <div class="card"><span class="m">Open incidents</span><b id="s3"></b><small id="s3b"></small></div>
+ <div class="card"><span class="m">Network health</span><b id="s4"></b><small>Stable across campus</small></div></section>
+
+<section class="card up" style="--i:2"><div class="m">Interactive resilience lab · simulation</div><h2>Break a feed. Keep the story.</h2>
+ <p style="color:var(--mu);margin:0">Replay a mixed-quality stream, a short signal gap, and recovery. The anonymous track should stay continuous while camera health is reported separately.</p>
+ <div class="row"><button class="pri" id="bRun">▶ Run resilience scenario</button><button id="bFb">Apply 480p fallback</button><button id="bGap">Simulate 3-second gap</button><button id="bRes">Restore CAM-03</button><button id="bRst">Reset demo</button></div>
+ <div class="m" id="labSt">Ready · CAM-03 is degraded at 480p; CAM-06 is offline.</div></section>
+
+<section id="cameras" class="grid2 up" style="--i:3">
+ <div class="card"><div class="m">Campus map · real basemap · demo tracking overlay</div><h2>Andhra University North Campus · <span id="nCam"></span> cameras</h2>
+  <div id="mapwrap"><div id="map"></div>
+   <div class="ov" style="top:12px;left:12px"><div class="tag" id="mtag"></div></div>
+   <div class="ov" style="top:12px;right:12px;display:flex;gap:6px"><button id="bSat" type="button" aria-label="Switch to street map">Street</button></div>
+   <div class="ov" style="left:12px;bottom:12px"><div class="trk" id="trk"><div class="m" style="font-size:9.5px" id="tid">Track T-204</div><h3 id="tst">Locked</h3><div class="bar"><i id="tbar"></i></div><p id="tsc" style="margin-top:8px"></p><p id="tbf"></p></div>
+    <div class="row"><button id="pz">Pause</button><button id="brk">Break the feed</button></div></div></div>
+  <div class="legend"><span><i style="background:var(--g)"></i>Online</span><span><i style="background:var(--a)"></i>Degraded</span><span><i style="background:var(--r)"></i>Offline</span><span><i style="background:#fff"></i>Anonymous track</span><span>Real Esri basemap · demo markers & tracks · drag/zoom/click</span></div></div>
+ <div class="card"><div class="m">Camera health</div><h2>Network status</h2>
+  <div class="row" style="margin:0 0 6px"><button id="bLap">◉ Use laptop cam</button><span class="m" id="needAtt" style="align-self:center"></span></div>
+  <video id="lap" autoplay muted playsinline></video><img id="prev" alt="Live annotated feed">
+  <div class="list" id="camList"></div>
+  <div class="box" style="margin-top:12px"><b>✳ Resilience mode active</b>Tracks persist through low quality and signal gaps.</div></div></section>
+
+<section id="tracks" class="card up" style="--i:4"><div class="m">Multi-camera spatiotemporal tracking</div><h2>Anonymous re-identification review · threshold 0.72</h2>
+ <p style="color:var(--mu);margin:0 0 8px">Ephemeral tokens use sample scores weighted by appearance 40%, motion 25%, camera topology 20%, and time 15%. Scores below 0.72 stay unlinked until an operator reviews them.</p>
+ <div style="overflow-x:auto"><table><thead><tr><th>TRACK</th><th>RECENT SIGHTINGS</th><th>MATCH</th><th>DECISION</th><th></th></tr></thead><tbody id="rid"></tbody></table></div>
+ <div class="m" style="margin-top:10px">No face templates or identity lookup · Associations expire with the demo session.</div></section>
+
+<section class="grid2 up" style="--i:5">
+ <div id="response" class="card"><div class="m">Operator control</div><h2>Response queue <span id="qn"></span></h2><div class="list" id="q"></div></div>
+ <div id="events" class="card"><div class="m">Event &amp; audit timeline</div><h2>Event timeline</h2><div id="ev"></div></div></section>
+
+<section id="query" class="card up" style="--i:6"><div class="m">Grounded campus search</div><h2>Ask Campus Vision ✳</h2>
+ <div class="row" style="margin-top:0"><input type="text" id="qi" placeholder="Where was T-204 last seen?"><button class="pri" id="qg">Ask →</button></div>
+ <div class="row"><button class="qc">Where was T-204 last seen?</button><button class="qc">Show cameras needing attention</button><button class="qc">Which matches need review?</button><button class="qc">What is the help point status?</button></div>
+ <div id="ans">Try a question above. Answers use only the events and camera status visible in this demo.</div></section>
+
+<section id="architecture" class="card up" style="--i:7"><div class="m">End-to-end architecture</div><h2>From camera health to a sourced answer</h2>
+ <div class="arch"><div><em>01</em><b>Ingest · OpenCV</b><small>RTSP / ONVIF · timestamps · feed health · 480p fallback</small></div>
+ <div><em>02</em><b>Detect · YOLO11</b><small>Person detection per frame, no face recognition</small></div>
+ <div><em>03</em><b>Track · ByteTrack</b><small>3 s gap buffer · OpenCV colour signatures · review threshold</small></div>
+ <div><em>04</em><b>Events · FastAPI</b><small>WebSocket state · evidence references · grounded query</small></div></div>
+ <p class="m" style="margin-top:12px;text-transform:none">Without a backend this page runs a deterministic simulation. Use “Connect backend” to stream real YOLO + ByteTrack output. Production use needs approved feeds, a validated model, access controls, retention policy and a consented evaluation set.</p></section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),rad=d=>d*Math.PI/180;
+const CAMS=[['CAM-01','AUCE Library',17.7301548,83.3189376,110,80],['CAM-02','College of Engineering',17.728816,83.320085,20,90],['CAM-03','Engineering Ground',17.7298178,83.3216482,90,100],['CAM-04','North Boys Hostel',17.7297456,83.3238905,280,70],['CAM-05','New Girls Hostel 5',17.7294093,83.3242154,170,60],['CAM-06','Intl Students Hostel',17.7322147,83.3270265,240,70],['CAM-07','Alumni Hostel',17.7316435,83.3276825,190,65]].map(([id,n,la,lo,h,r],i)=>({id,n,la,lo,h,r,i,st:'online',q:'1080p'}));
+const base=()=>{CAMS.forEach(c=>{c.st='online';c.q='1080p'});CAMS[2].st='degraded';CAMS[2].q='480p';CAMS[5].st='offline';CAMS[5].q='No signal'};base();
+const nm=id=>(CAMS.find(c=>c.id===id)||{}).n||id;
+const dm=(a,b)=>Math.hypot(rad(b[1]-a[1])*Math.cos(rad((a[0]+b[0])/2)),rad(b[0]-a[0]))*6371000;
+const dest=(p,b,d)=>{const r=d/6371000,B=rad(b),la=rad(p[0]),lo=rad(p[1]),la2=Math.asin(Math.sin(la)*Math.cos(r)+Math.cos(la)*Math.sin(r)*Math.cos(B)),lo2=lo+Math.atan2(Math.sin(B)*Math.sin(r)*Math.cos(la),Math.cos(r)-Math.sin(la)*Math.sin(la2));return[la2*180/Math.PI,lo2*180/Math.PI]};
+$('#dt').textContent='POC SCENARIO · '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+// ---------- map ----------
+const map=L.map('map',{zoomControl:false,maxZoom:19}).setView([17.7306,83.3225],15);L.control.zoom({position:'bottomright'}).addTo(map);
+const satelliteLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'}).addTo(map);
+const streetLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, © OpenStreetMap contributors, and the GIS User Community'});
+let satelliteMode=true;
+document.getElementById('bSat').onclick=()=>{if(satelliteMode){map.removeLayer(satelliteLayer);streetLayer.addTo(map);document.getElementById('bSat').textContent='Satellite';document.getElementById('bSat').setAttribute('aria-label','Switch to satellite imagery')}else{map.removeLayer(streetLayer);satelliteLayer.addTo(map);document.getElementById('bSat').textContent='Street';document.getElementById('bSat').setAttribute('aria-label','Switch to street map')}satelliteMode=!satelliteMode};
+const pts=CAMS.map(c=>[c.la,c.lo]);const route=[...pts,pts[0]];
+L.polyline(route,{color:'#4ade80',weight:2,opacity:.8,className:'route'}).addTo(map);
+CAMS.forEach(c=>{
+ c.cov=L.circle([c.la,c.lo],{radius:c.r,color:'#4ade80',weight:1,dashArray:'3 6',fillOpacity:.05}).addTo(map);
+ c.cone=L.polygon([],{color:'#4ade80',weight:1,fillColor:'#4ade80',fillOpacity:.22}).addTo(map);
+ c.mk=L.marker([c.la,c.lo],{icon:L.divIcon({className:'',html:`<div class="cm"><u></u><b></b><span>${c.id}</span></div>`,iconSize:[0,0]})}).addTo(map).on('click',()=>pick(c.id));
+});
+const trkMk=L.marker(pts[0],{icon:L.divIcon({className:'',html:'<div class="tm" id="tm"><u></u><b></b><span id="tml"></span></div>',iconSize:[0,0]}),zIndexOffset:1000}).addTo(map);
+const trail=L.polyline([],{color:'#fff',weight:3,opacity:.7}).addTo(map);
+const bg=Array.from({length:23},(_,i)=>{const c=CAMS[i%7],p=dest([c.la,c.lo],Math.random()*360,Math.random()*c.r);return{p,b:Math.random()*360,m:L.circleMarker(p,{radius:3,color:'#4ade80',weight:1,fillColor:'#4ade80',fillOpacity:.8}).addTo(map)}});
+let intro=true;map.flyTo([17.7306,83.3225],17,{duration:3});setTimeout(()=>intro=false,3200);
+function sector(c,t){const a=c.h+16*Math.sin(t/1.1+c.i*1.7),o=[c.la,c.lo],r=[o];for(let d=-34;d<=34;d+=7)r.push(dest(o,a+d,c.r));r.push(o);return r}
+// ---------- state ----------
+let live=false,ws=null,api=null,sim=0,dist=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,last=performance.now(),gap=0,forced=0,cur=null,prev=null,lost=false,trailPts=[],liveTk={},sel=null;
+const seg=[0];for(let i=1;i<route.length;i++)seg.push(seg[i-1]+dm(route[i-1],route[i]));const LEN=seg[seg.length-1],SP=30;
+const E=[],ev=(ic,t,s,tm)=>{E.unshift({ic,t,s,tm:tm||new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})});if(E.length>8)E.pop();drawE()};
+function drawE(){$('#ev').innerHTML=E.map(e=>`<div class="ev"><div class="ic">${e.ic}</div><div><b>${e.t}</b><div style="color:var(--mu);font-size:12px">${e.s}</div></div><time>${e.tm}</time></div>`).join('');$('#nE').textContent=E.length}
+[['↗','Camera quality dropped','Engineering Ground · 480p fallback engaged','10:42'],['⌁','Track matched across cameras','T-204 · AUCE Library → College of Engineering','10:38'],['✓','Restricted zone cleared','Loading dock · No action needed','10:31'],['!','Help point activated','North Boys Hostel gate · Campus response notified','10:24']].reverse().forEach(e=>E.unshift({ic:e[0],t:e[1],s:e[2],tm:e[3]}));drawE();
+const Q=[{id:1,t:'Help point activated',w:'North Boys Hostel gate',sv:'High',s:'open'},{id:2,t:'Feed offline',w:'Intl Students Hostel · CAM-06',sv:'Medium',s:'open'},{id:3,t:'Restricted zone event',w:'Loading dock',sv:'Low',s:'ack'}];
+function drawQ(){$('#q').innerHTML=Q.map(q=>`<div><div class="g"><b>${q.t}</b><small>${q.w} · ${q.sv}</small></div><span class="pill ${q.s}">${q.s}</span>${q.s==='open'?`<button data-q="${q.id}" data-a="ack">Acknowledge</button>`:''}${q.s!=='resolved'?`<button data-q="${q.id}" data-a="resolved">Resolve</button>`:''}</div>`).join('');const n=Q.filter(q=>q.s!=='resolved').length;$('#qn').textContent=n;$('#nQ').textContent=n;$('#s3').textContent=pad(n);$('#s3b').textContent=Q.filter(q=>q.s==='open').length+' needs review'}
+$('#q').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=Q.find(x=>x.id==b.dataset.q);q.s=b.dataset.a;ev('✓',`Incident ${b.dataset.a==='ack'?'acknowledged':'resolved'}`,`${q.t} · ${q.w} (local audit)`);drawQ()};drawQ();
+const RID=[{t:'T-204',p:'CAM-01 → CAM-02',a:.86,m:.82,tp:.9,ti:.95,d:'linked'},{t:'T-231',p:'CAM-02 → CAM-03',a:.58,m:.7,tp:.8,ti:.7,d:'auto'},{t:'T-188',p:'CAM-04 → CAM-05',a:.64,m:.6,tp:.95,ti:.8,d:'auto'}];
+const sc=r=>r.score!=null?r.score:+(.4*r.a+.25*r.m+.2*r.tp+.15*r.ti).toFixed(2);
+function drawR(){$('#rid').innerHTML=RID.map((r,i)=>{const s=sc(r),d=r.d==='auto'?(s>=.72?'linked':'review'):r.d;return`<tr><td><b>${r.t||r.token}</b></td><td>${r.p||r.path}</td><td>${s.toFixed(2)}</td><td><span class="pill ${d}">${d==='review'?'Needs review':d==='rejected'?'Rejected':'Linked'}</span></td><td>${d==='review'?`<button data-r="${i}" data-a="linked">Approve</button> <button data-r="${i}" data-a="rejected">Reject</button>`:''}</td></tr>`}).join('')}
+$('#rid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=RID[b.dataset.r];r.d=b.dataset.a;ev('⌁','Operator review',`${r.t||r.token} · ${r.p||r.path} → ${b.dataset.a}`);drawR()};drawR();
+// ---------- panels ----------
+function pick(id){sel=id;const c=CAMS.find(x=>x.id===id);map.flyTo([c.la,c.lo],18,{duration:1.2});if(live&&api){const p=$('#prev');p.style.display='block';p.src=api+'/stream/'+id+'.mjpg'}}
+function sync(){const n=CAMS.filter(c=>c.st==='online').length,d=CAMS.filter(c=>c.st==='degraded').length,bad=CAMS.length-n,pc=Math.round((n+d*.5)/CAMS.length*100);
+ CAMS.forEach(c=>{c.mk.getElement()&&(c.mk.getElement().firstChild.className='cm '+c.st);const col=c.st==='online'?'#4ade80':c.st==='degraded'?'#f59e0b':'#f87171';c.cone.setStyle({color:col,fillColor:col,fillOpacity:c.st==='offline'?.06:.22});c.cov.setStyle({color:col})});
+ $('#camList').innerHTML=CAMS.map(c=>`<div data-c="${c.id}" style="cursor:pointer"><div class="g"><b>${c.n}</b><small>${c.id} · ${c.q}</small></div><span class="pill ${c.st}">${c.st[0].toUpperCase()+c.st.slice(1)}</span></div>`).join('');
+ $('#s1').innerHTML=`${n} <small>/ ${CAMS.length}</small>`;$('#s1b').textContent=bad+' need attention ↗';$('#s4').innerHTML=pc+'<small>%</small>';$('#fa').textContent=pc+'%';$('#hf').innerHTML=`<span class="dot"></span><b>${n}</b>&nbsp;feeds healthy`;$('#nCam').textContent=CAMS.length;$('#needAtt').textContent=bad+' need attention';$('#sys').textContent=bad?bad+' feeds need attention':'All feeds healthy';$('#mtag').innerHTML=`<span class="dot"></span>${live?'LIVE · YOLO11 + BYTETRACK':'SPATIAL REPLAY · SIMULATED'}`;$('#modeTxt').textContent=live?'live backend':'simulated data';$('#s2').textContent=live?Object.keys(liveTk).length:24;$('#at').textContent=($('#s2').textContent)+' anonymous tracks'}
+$('#camList').onclick=e=>{const r=e.target.closest('[data-c]');if(r)pick(r.dataset.c)};
+// ---------- simulation loop ----------
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!live){if(!paused){sim+=dt;dist=(dist+SP*dt)%LEN;if(forced>0)forced-=dt;
+  bg.forEach(o=>{o.b+=(Math.random()-.5)*40;o.p=dest(o.p,o.b,1.2*dt*3);o.m.setLatLng(o.p)})}
+ let i=1;while(seg[i]<dist)i++;const f=(dist-seg[i-1])/(seg[i]-seg[i-1]),p=[route[i-1][0]+(route[i][0]-route[i-1][0])*f,route[i-1][1]+(route[i][1]-route[i-1][1])*f];
+ CAMS.forEach(c=>c.cone.setLatLngs(sector(c,sim)));
+ const hit=forced>0?null:CAMS.find(c=>c.st!=='offline'&&dm(p,[c.la,c.lo])<c.r);
+ if(!paused){if(hit){if(hit!==cur){if(!cur&&prev&&prev!==hit)ev('⌁','Track matched across cameras',`T-204 · ${prev.n} → ${hit.n}`);cur=hit;prev=hit;gap=0;lost=false}}
+  else{if(cur){ev('!','Signal gap · holding track',`T-204 left ${cur.n}`);cur=null}gap+=dt;if(gap>=3&&!lost){lost=true;ev('!','Gap passed 3 sec buffer','Searching neighbouring cameras')}}}
+ const s=hit?Math.round(97-dm(p,[hit.la,hit.lo])/hit.r*12):Math.max(58,Math.round(90-gap*7));
+ $('#trk').className='trk'+(hit?'':gap<3?' gap':' lost');$('#tst').textContent=hit?'Locked · '+hit.id:gap<3?'Signal gap · holding':'Signal gap · searching';
+ $('#tbar').style.width=s+'%';$('#tbar').style.background=hit?'var(--g)':gap<3?'var(--a)':'var(--r)';$('#tsc').textContent=s+'% sample match score';$('#tbf').textContent=(prev?prev.id:'—')+' · gap buffer '+Math.min(gap,3).toFixed(1)+' / 3 sec';
+ trkMk.setLatLng(p);const tm=$('#tm');if(tm){tm.className='tm'+(hit?'':' gap');$('#tml').textContent=hit?'T-204':'T-204 · LAST SEEN'}
+ if(!paused){trailPts.push(p);if(trailPts.length>50)trailPts.shift();trail.setLatLngs(trailPts)}}
+ requestAnimationFrame(frame)}
+$('#pz').onclick=()=>{paused=!paused;$('#pz').textContent=paused?'Play':'Pause';last=performance.now()};
+let brkT;$('#brk').onclick=()=>{const c=cur||CAMS[((prev?prev.i:-1)+1)%CAMS.length];if(c.st==='offline')return;const o=[c.st,c.q];c.st='offline';c.q='No signal';ev('!','Feed lost',`${c.n} · ${c.id}`);sync();setTimeout(()=>{c.st=o[0];c.q=o[1];ev('✓','Feed restored',c.n);sync()},7000)};
+// ---------- resilience lab ----------
+const lab=t=>$('#labSt').textContent=t,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fb=()=>{CAMS[2].st='degraded';CAMS[2].q='480p';ev('↗','Camera quality dropped','Engineering Ground · 480p fallback engaged');sync()};
+const gp=()=>{forced=3;lab('3-second gap · track held by ByteTrack buffer');ev('!','Simulated 3 s gap','Anonymous track held through the gap')};
+const rs=()=>{CAMS[2].st='online';CAMS[2].q='1080p';ev('✓','Feed restored','Engineering Ground · 1080p');sync()};
+$('#bFb').onclick=()=>{fb();lab('480p fallback applied on CAM-03')};$('#bGap').onclick=gp;$('#bRes').onclick=()=>{rs();lab('CAM-03 restored to 1080p')};$('#bRst').onclick=()=>{base();forced=0;sync();lab('Ready · CAM-03 is degraded at 480p; CAM-06 is offline.')};
+$('#bRun').onclick=async()=>{lab('1/3 · Quality drops to 480p');fb();await wait(2500);lab('2/3 · Signal gap');gp();await wait(3500);lab('3/3 · Recovery');rs();await wait(1500);lab('Done · track stayed continuous while health was reported separately')};
+// ---------- laptop cam ----------
+let stream;$('#bLap').onclick=async()=>{const v=$('#lap');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;v.style.display='none';$('#bLap').textContent='◉ Use laptop cam';return}try{stream=await navigator.mediaDevices.getUserMedia({video:true});v.srcObject=stream;v.style.display='block';$('#bLap').textContent='Stop camera'}catch(e){ev('!','Camera unavailable','Permission denied or no camera found')}};
+// ---------- Ask Campus Vision ----------
+function ask(q){const l=q.toLowerCase(),src=[];let a;
+ if(/t-?\d+|last seen|where/.test(l)){const c=prev||CAMS[0];a=`T-204 was last seen at <b>${c.n}</b> (${c.id}). ${cur?'It is currently inside coverage.':'It is currently in a signal gap and held for '+Math.min(gap,3).toFixed(1)+' s.'}`;src.push(c.id,'Event timeline')}
+ else if(/attention|health|camera|feed/.test(l)){const b=CAMS.filter(c=>c.st!=='online');a=b.length?b.map(c=>`<b>${c.n}</b> (${c.id}) is ${c.st}, ${c.q}`).join('; ')+'.':'All cameras are online.';b.forEach(c=>src.push(c.id))}
+ else if(/review|match/.test(l)){const r=RID.filter(x=>x.d==='review'||(x.d==='auto'&&sc(x)<.72));a=r.length?r.map(x=>`<b>${x.t||x.token}</b> ${x.p||x.path} scored ${sc(x).toFixed(2)}`).join('; ')+' (below 0.72).':'No matches need review.';src.push('Track review')}
+ else if(/help|incident|response|queue/.test(l)){a=Q.map(x=>`<b>${x.t}</b> at ${x.w}: ${x.s}`).join('; ')+'.';src.push('Response queue')}
+ if(!a){$('#ans').innerHTML='<b>No match.</b> I can only answer from the cameras, tracks, queue and events on this page.';return}
+ $('#ans').innerHTML=`<b>✓ GROUNDED ANSWER</b><p style="color:var(--tx)">${a}</p><span class="m">Sources: ${[...new Set(src)].join(' · ')}</span>`}
+$('#qg').onclick=()=>ask($('#qi').value);$('#qi').onkeydown=e=>{if(e.key==='Enter')ask(e.target.value)};document.querySelectorAll('.qc').forEach(b=>b.onclick=()=>{$('#qi').value=b.textContent;ask(b.textContent)});
+// ---------- live backend (YOLO + ByteTrack + OpenCV) ----------
+function connect(url){api=url.replace(/\/$/,'');try{ws&&ws.close();ws=new WebSocket(api.replace(/^http/,'ws')+'/ws')}catch(e){return}
+ ws.onopen=()=>{live=true;localStorage.cvApi=api;ev('✓','Backend connected',api);sync()};
+ ws.onclose=()=>{if(live){live=false;Object.values(liveTk).forEach(m=>m.remove());liveTk={};ev('!','Backend disconnected','Back to simulation');sync()}};
+ ws.onmessage=e=>{const d=JSON.parse(e.data);d.cameras.forEach(x=>{const c=CAMS.find(k=>k.id===x.id);if(c){c.st=x.status;c.q=x.status==='offline'?'No signal':(x.h_px||'?')+'p · '+x.fps+' fps'}});
+  const seen=new Set();d.tracks.forEach(t=>{seen.add(t.token);if(liveTk[t.token])liveTk[t.token].setLatLng([t.lat,t.lng]);else liveTk[t.token]=L.circleMarker([t.lat,t.lng],{radius:6,color:'#fff',weight:2,fillColor:'#4ade80',fillOpacity:1}).bindTooltip(t.token,{permanent:true,direction:'top'}).addTo(map)});
+  Object.keys(liveTk).forEach(k=>{if(!seen.has(k)){liveTk[k].remove();delete liveTk[k]}});
+  if(d.reid.length){RID.length=0;d.reid.forEach(r=>RID.push({...r,d:r.decision}));drawR()}
+  d.events.forEach(x=>{if(!E.some(y=>y.s===x.sub))ev('⌁',x.title,x.sub)});
+  bg.forEach(o=>o.m.setStyle({opacity:0,fillOpacity:0}));sync()}}
+sync();ev('✓','Replay started','7 Andhra University North Campus camera sites loaded');requestAnimationFrame(frame);
+</script></body></html>

@@ -1,0 +1,9 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+python-dotenv>=1.0,<2.0
+numpy>=1.26,<3.0
+ultralytics>=8.4.63
+opencv-python>=4.10,<5.0
+lap>=0.5.12
+imageio-ffmpeg

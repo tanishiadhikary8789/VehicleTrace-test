@@ -1,0 +1,17 @@
+*.zip
+Thumbs.db
+.DS_Store
+node_modules/
+.netlify/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.onnx
+runs/
+api/vehicletrace.db*
+tmp/
+netlify-site/
+
+.netlify/
