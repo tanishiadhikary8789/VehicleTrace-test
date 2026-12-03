@@ -6,4 +6,3 @@ numpy>=1.26,<3.0
 ultralytics>=8.4.63
 opencv-python>=4.10,<5.0
 lap>=0.5.12
-imageio-ffmpeg
