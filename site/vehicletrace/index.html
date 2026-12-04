@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1729" />
   <title>VehicleTrace AI · Vehicle sightings</title>
-  <link rel="stylesheet" href="styles.css?v=vehicletrace-always-check-20261201" />
+  <link rel="stylesheet" href="styles.css?v=vehicletrace-nlq-20261203" />
 </head>
 <body>
   <header class="topbar">
@@ -59,6 +59,10 @@
           <label class="file-picker">Video clip<input id="clipFile" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.m4v" required /><small>MP4, MOV, AVI, MKV or WEBM · up to 200 MB</small></label>
           <button id="analyzeBtn" class="button button-blue" type="submit">Analyze clip</button>
         </form>
+        <div id="clipPreview" class="clip-results" hidden>
+          <div class="result-summary">Selected original clip</div>
+          <video id="originalVideo" controls playsinline preload="metadata"></video>
+        </div>
         <div class="status-line" id="clipStatus" role="status">Choose a clip. The first analysis downloads the YOLO model weights.</div>
         <div id="clipResults" class="clip-results" hidden>
           <div class="result-summary" id="clipSummary"></div>
@@ -72,6 +76,20 @@
     <section class="panel search-panel" aria-labelledby="searchTitle">
       <div class="panel-head"><div><p class="panel-kicker">SIGHTING INDEX · SQLITE</p><h2 id="searchTitle">Search vehicles</h2></div><span class="pill">EVIDENCE INCLUDED</span></div>
       <p class="panel-copy">Analyze a clip first to save its sightings. Then filter by vehicle type, approximate colour, camera, or clip time. Results include each track ID, timestamps, evidence crop, and frames seen.</p>
+      <form id="nlqSearchForm" class="nlq-search-form">
+        <label for="nlqQuery">Describe the vehicle you are looking for</label>
+        <div class="nlq-controls">
+          <input id="nlqQuery" type="text" maxlength="500" placeholder="e.g. blue car near North Gate in the first 30 seconds" required />
+          <button id="nlqSearchButton" class="button button-blue" type="submit">Ask VehicleTrace</button>
+        </div>
+      </form>
+      <p class="nlq-time-note">Time filters refer only to seconds within each video clip. Real-world clock times (such as 8 PM) and calendar dates are not supported.</p>
+      <div id="nlqStatus" class="status-line" role="status">Describe a vehicle to search saved sightings using natural language.</div>
+      <div id="nlqInterpretation" class="nlq-interpretation" aria-live="polite" hidden>
+        <p id="nlqFilterSummary"></p>
+        <p id="nlqTimeNote"></p>
+      </div>
+      <div id="nlqResults" class="track-grid search-results"></div>
       <form id="searchForm" class="search-form">
         <label>Vehicle type<select id="searchType"><option value="">Any type</option><option value="car">Car</option><option value="motorcycle">Motorcycle</option><option value="bus">Bus</option><option value="truck">Truck</option></select></label>
         <label>Approx. colour<select id="searchColour"><option value="">Any colour</option><option>white</option><option>silver / gray</option><option>black</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>blue</option><option>purple</option><option>unknown</option></select></label>
@@ -90,8 +108,8 @@
       <article class="method-card"><span>04</span><b>Evidence index</b><p>Saves time, camera, class, colour estimate, and vehicle crop.</p></article>
     </section>
 
-    <footer class="disclosure"><b>PoC limits:</b> colour is approximate; detection can miss or misclassify vehicles. License plates are not read. IDs reset between clips and live sessions. Cross-camera re-identification and natural-language search are future work. The Netlify site serves this interface; Python inference runs separately on the API host.</footer>
+    <footer class="disclosure"><b>PoC limits:</b> colour is approximate; detection can miss or misclassify vehicles. License plates are not read. IDs reset between clips and live sessions. Cross-camera re-identification remains future work. Natural-language search uses supported filters; time filters are clip-relative, not real-world clock times or dates. The Netlify site serves this interface; Python inference runs separately on the API host.</footer>
   </main>
-  <script src="app.js?v=vehicletrace-always-check-20261201" defer></script>
+  <script src="app.js?v=vehicletrace-video-preview-20261203" defer></script>
 </body>
 </html>

@@ -12,8 +12,18 @@ const liveStatus = document.querySelector('#liveStatus');
 const liveTrackList = document.querySelector('#liveTrackList');
 const liveTrackCount = document.querySelector('#liveTrackCount');
 const clipStatus = document.querySelector('#clipStatus');
+const clipFileInput = document.querySelector('#clipFile');
+const clipPreview = document.querySelector('#clipPreview');
+const originalVideo = document.querySelector('#originalVideo');
 const clipResults = document.querySelector('#clipResults');
 const searchStatus = document.querySelector('#searchStatus');
+const nlqSearchForm = document.querySelector('#nlqSearchForm');
+const nlqSearchButton = document.querySelector('#nlqSearchButton');
+const nlqStatus = document.querySelector('#nlqStatus');
+const nlqInterpretation = document.querySelector('#nlqInterpretation');
+const nlqFilterSummary = document.querySelector('#nlqFilterSummary');
+const nlqTimeNote = document.querySelector('#nlqTimeNote');
+const nlqResults = document.querySelector('#nlqResults');
 
 let liveStream = null;
 let liveSessionId = null;
@@ -21,6 +31,7 @@ let liveApiBase = '';
 let liveActive = false;
 let liveTimer = null;
 let annotatedVideoObjectUrl = null;
+let originalVideoObjectUrl = null;
 
 const savedApiUrl = localStorage.getItem('vehicleTraceApiUrl');
 if (savedApiUrl) apiUrlInput.value = savedApiUrl;
@@ -155,6 +166,24 @@ function renderTrackCards(container, tracks, emptyMessage = 'No vehicle tracks w
     card.append(crop, content);
     container.append(card);
   });
+}
+
+function renderNlqInterpretation(filters, timeFilterNote) {
+  const labels = {
+    vehicle_type: 'Vehicle type',
+    colour: 'Colour',
+    camera_id: 'Camera or zone',
+    min_seconds: 'At or after',
+    max_seconds: 'At or before'
+  };
+  const interpreted = Object.entries(filters)
+    .filter(([key, value]) => Object.prototype.hasOwnProperty.call(labels, key) && value !== null && value !== undefined)
+    .map(([key, value]) => `${labels[key]}: ${value}${key.endsWith('_seconds') ? ' seconds into the clip' : ''}`);
+  nlqFilterSummary.textContent = interpreted.length
+    ? `Interpreted filters: ${interpreted.join(' · ')}`
+    : 'Interpreted filters: none (searching all saved sightings).';
+  nlqTimeNote.textContent = timeFilterNote;
+  nlqInterpretation.hidden = false;
 }
 
 async function blobFromCanvas(canvas) {
@@ -322,6 +351,24 @@ document.querySelector('#startLiveBtn').addEventListener('click', async () => {
 document.querySelector('#stopLiveBtn').addEventListener('click', () => stopLive());
 window.addEventListener('pagehide', () => { void stopLive({ notify: true }); });
 
+clipFileInput.addEventListener('change', () => {
+  if (originalVideoObjectUrl) URL.revokeObjectURL(originalVideoObjectUrl);
+  originalVideoObjectUrl = null;
+
+  const file = clipFileInput.files[0];
+  if (!file) {
+    originalVideo.removeAttribute('src');
+    originalVideo.load();
+    clipPreview.hidden = true;
+    return;
+  }
+
+  originalVideoObjectUrl = URL.createObjectURL(file);
+  originalVideo.src = originalVideoObjectUrl;
+  originalVideo.load();
+  clipPreview.hidden = false;
+});
+
 document.querySelector('#clipForm').addEventListener('submit', async event => {
   event.preventDefault();
   const file = document.querySelector('#clipFile').files[0];
@@ -342,14 +389,18 @@ document.querySelector('#clipForm').addEventListener('submit', async event => {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.detail || `Inference API returned ${response.status}.`);
     document.querySelector('#clipSummary').textContent = `${data.filename} · ${data.unique_clip_tracks} vehicle track${data.unique_clip_tracks === 1 ? '' : 's'} · ${data.frames_processed} frames · ${data.model} + ${data.tracker}`;
-    if (annotatedVideoObjectUrl) {
-      URL.revokeObjectURL(annotatedVideoObjectUrl);
-      annotatedVideoObjectUrl = null;
+    if (typeof data.annotated_video_url !== 'string' || !data.annotated_video_url) {
+      throw new Error('The API response did not include an annotated video URL.');
     }
-    
     const videoUrl = new URL(data.annotated_video_url, base).toString();
-    document.querySelector('#annotatedVideo').src = videoUrl;
-    document.querySelector('#annotatedVideo').load();
+    const videoResponse = await apiFetch(videoUrl);
+    if (!videoResponse.ok) throw new Error(`Could not load the annotated video (HTTP ${videoResponse.status}).`);
+    const videoBlob = await videoResponse.blob();
+    if (annotatedVideoObjectUrl) URL.revokeObjectURL(annotatedVideoObjectUrl);
+    annotatedVideoObjectUrl = URL.createObjectURL(videoBlob);
+    const annotatedVideo = document.querySelector('#annotatedVideo');
+    annotatedVideo.src = annotatedVideoObjectUrl;
+    annotatedVideo.load();
     document.querySelector('#clipPrivacy').textContent = data.privacy_note;
     renderTrackCards(document.querySelector('#clipTrackList'), data.tracks, 'No vehicle tracks were found in this clip.');
     clipResults.hidden = false;
@@ -389,6 +440,53 @@ document.querySelector('#searchForm').addEventListener('submit', async event => 
     setStatus(searchStatus, resultMessage, data.count ? 'success' : '');
   } catch (error) {
     setStatus(searchStatus, `Could not search sightings: ${error.message}. Check the API address and start the service.`, 'warning');
+  }
+});
+
+nlqSearchForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const query = document.querySelector('#nlqQuery').value.trim();
+  if (!query) return;
+
+  nlqSearchButton.disabled = true;
+  nlqInterpretation.hidden = true;
+  nlqResults.replaceChildren();
+  setStatus(nlqStatus, 'Interpreting your query and searching saved sightings…', 'loading');
+  try {
+    const base = getApiBase();
+    if (!await checkApi()) throw new Error('Connect a reachable VehicleTrace API above before searching.');
+    const response = await apiFetch(`${base}/api/tracks/query`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || `Search returned ${response.status}.`);
+    if (
+      !Array.isArray(data.tracks)
+      || !data.filters
+      || typeof data.filters !== 'object'
+      || Array.isArray(data.filters)
+      || !Number.isInteger(data.count)
+      || data.count !== data.tracks.length
+    ) {
+      throw new Error('The API returned an invalid natural-language search response.');
+    }
+
+    renderNlqInterpretation(
+      data.filters,
+      data.time_filter_note || 'Time filters refer only to seconds within a clip; real-world clock-time searches are not supported.'
+    );
+    renderTrackCards(nlqResults, data.tracks, 'No sightings match the interpreted filters. Try another description or analyze a clip first.');
+    setStatus(
+      nlqStatus,
+      `${data.count} matching sighting${data.count === 1 ? '' : 's'} returned.`,
+      data.count ? 'success' : ''
+    );
+  } catch (error) {
+    setStatus(nlqStatus, `Could not search using natural language: ${error.message}. Check the API address and start the service.`, 'warning');
+  } finally {
+    nlqSearchButton.disabled = false;
   }
 });
 

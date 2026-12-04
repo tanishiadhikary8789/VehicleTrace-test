@@ -6,3 +6,5 @@
 
 .workspace-switch{margin-left:auto;margin-right:18px;color:#c8d8f4;text-decoration:none;font-size:11px;font-weight:700}.workspace-switch:hover{color:#fff}@media(max-width:650px){.workspace-switch{margin:0 8px;font-size:9px}}
 .api-help{display:block;max-width:340px;color:var(--muted);font-size:10px;font-weight:500;line-height:1.4}.connection-row #checkApiBtn{white-space:nowrap}@media(max-width:650px){.connection-row #checkApiBtn{width:100%}}
+.nlq-search-form{display:grid;gap:7px;margin:0 0 8px}.nlq-search-form>label{color:#738198;font-size:9px;font-weight:650}.nlq-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.nlq-controls input{width:100%}.nlq-controls .button{white-space:nowrap}.nlq-time-note{margin:8px 0;color:#76849a;font-size:9px;line-height:1.5}.nlq-interpretation{margin-top:10px;padding:10px 12px;border:1px solid #dce6f5;border-radius:7px;background:#f5f8fd;color:#53627a;font-size:9px;line-height:1.5}.nlq-interpretation[hidden]{display:none}.nlq-interpretation p{margin:0}.nlq-interpretation p+p{margin-top:5px;color:#76849a}
+@media(max-width:650px){.nlq-controls{grid-template-columns:1fr}.nlq-controls .button{width:100%}}
