@@ -25,7 +25,7 @@
 
     <section class="connection-row" aria-live="polite">
       <div><span id="apiLed" class="led"></span><div><b id="apiState">Inference API not connected</b><small id="apiHint">For this device, enter the public HTTPS address of the hosted Python API.</small></div></div>
-      <label class="api-url">API address<input id="apiUrl" type="url" value="http://127.0.0.1:8010" placeholder="https://your-api.example.com" autocomplete="url"><small class="api-help">Local API: http://127.0.0.1:8010. For another device, use a public HTTPS API address.</small></label>
+      <label class="api-url">API address<input id="apiUrl" type="url" value="" placeholder="https://your-tunnel.trycloudflare.com" autocomplete="url"><small class="api-help">Enter the public HTTPS URL provided by Cloudflare Tunnel.</small></label>
       <label class="api-url">API key <span class="optional">only if configured on the API</span><input id="apiKey" type="password" placeholder="Paste the API_ACCESS_TOKEN" autocomplete="current-password"><small class="api-help">Kept for this browser tab. Use the same key on each device.</small></label>
       <button id="checkApiBtn" class="button button-dark" type="button">Check API</button>
     </section>

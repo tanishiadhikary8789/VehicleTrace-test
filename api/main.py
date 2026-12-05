@@ -137,40 +137,70 @@ def display_time(seconds: float, clip_start: datetime | None) -> str:
     return f"{hours:02}:{minutes:02}:{secs:02}"
 
 
+
 def estimate_colour(crop: Any) -> str:
-    """Return a broad, approximate colour from the central part of a vehicle crop."""
+    """Estimate approximate vehicle paint colour from a central body region."""
     if crop is None or crop.size == 0:
         return "unknown"
+
     height, width = crop.shape[:2]
-    center = crop[int(height * 0.18):max(int(height * 0.82), 1), int(width * 0.18):max(int(width * 0.82), 1)]
-    if center.size == 0:
-        center = crop
-    hsv = cv2.cvtColor(center, cv2.COLOR_BGR2HSV)
+
+    # Focus on the central lower portion to reduce windows and background.
+    region = crop[
+        int(height * 0.35):max(int(height * 0.90), 1),
+        int(width * 0.15):max(int(width * 0.85), 1)
+    ]
+
+    if region.size == 0:
+        region = crop
+
+    hsv = cv2.cvtColor(region, cv2.COLOR_BGR2HSV)
+
     saturation = hsv[:, :, 1]
     value = hsv[:, :, 2]
-    usable = (value > 35) & (value < 248)
+    hue = hsv[:, :, 0]
+
+    usable = (value > 25) & (value < 250)
+
     if not usable.any():
         return "black" if float(value.mean()) < 90 else "white"
-    median_value = float(value[usable].mean())
-    saturated = usable & (saturation > 45)
-    if float(saturated.mean()) < 0.12:
-        if median_value < 70:
+
+    median_value = float(np.median(value[usable]))
+    chromatic = usable & (saturation > 35)
+
+    chromatic_ratio = float(chromatic.sum()) / float(usable.sum())
+
+    if chromatic_ratio < 0.10:
+        if median_value < 65:
             return "black"
-        if median_value > 205:
+        if median_value > 210:
             return "white"
         return "silver / gray"
-    hue = int(np.median(hsv[:, :, 0][saturated]))
-    if hue < 8 or hue >= 170:
+
+    # Find the dominant hue using 10-degree bins.
+    hue_values = hue[chromatic]
+    histogram, _ = np.histogram(hue_values, bins=18, range=(0, 180))
+
+    # Red wraps around the beginning and end of OpenCV's hue scale.
+    red_count = int(histogram[0] + histogram[-1])
+    other_counts = histogram[1:-1]
+
+    if red_count >= int(other_counts.max()):
         return "red"
-    if hue < 20:
+
+    dominant_bin = int(np.argmax(histogram[1:-1])) + 1
+    dominant_hue = dominant_bin * 10 + 5
+
+    if dominant_hue < 20:
         return "orange"
-    if hue < 34:
+    if dominant_hue < 34:
         return "yellow"
-    if hue < 85:
+    if dominant_hue < 85:
         return "green"
-    if hue < 132:
+    if dominant_hue < 132:
         return "blue"
     return "purple"
+
 
 
 def encode_crop(crop: Any) -> bytes | None:
