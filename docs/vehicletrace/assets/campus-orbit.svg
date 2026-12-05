@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="10" x2="355" y2="184" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F8F1"/><stop offset="1" stop-color="#E5EFE6"/></linearGradient>
+    <linearGradient id="route" x1="59" y1="120" x2="357" y2="79" gradientUnits="userSpaceOnUse"><stop stop-color="#77A982"/><stop offset=".52" stop-color="#438267"/><stop offset="1" stop-color="#709A83"/></linearGradient>
+    <filter id="shadow" x="70" y="20" width="300" height="170" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#315C43" flood-opacity=".09"/></filter>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0v18" stroke="#D5E2D6" stroke-opacity=".55" stroke-width=".7"/></pattern>
+  </defs>
+  <rect x="8" y="7" width="404" height="176" rx="16" fill="url(#bg)"/>
+  <rect x="8" y="7" width="404" height="176" rx="16" fill="url(#grid)"/>
+  <g opacity=".72" stroke="#D5E1D5" stroke-width="7" stroke-linecap="round"><path d="M31 119c66-14 88-58 143-44s76 53 127 25 75-40 102-31"/><path d="M83 23c13 43 27 69 42 103s45 39 54 56"/><path d="M290 11c-6 40 10 65 29 95s15 51 9 68"/><path d="M27 154c78-21 108-23 166-8s112 29 197 2"/></g>
+  <g filter="url(#shadow)"><rect x="61" y="35" width="78" height="39" rx="7" fill="#FFF"/><rect x="69" y="43" width="62" height="5" rx="2.5" fill="#DCE8DC"/><rect x="69" y="54" width="43" height="4" rx="2" fill="#EDF2EC"/><rect x="69" y="63" width="51" height="4" rx="2" fill="#EDF2EC"/>
+    <rect x="178" y="34" width="89" height="54" rx="8" fill="#FFF"/><rect x="187" y="43" width="70" height="6" rx="3" fill="#DCE8DC"/><rect x="187" y="56" width="51" height="5" rx="2.5" fill="#EDF2EC"/><rect x="187" y="68" width="59" height="5" rx="2.5" fill="#EDF2EC"/>
+    <rect x="307" y="105" width="70" height="43" rx="8" fill="#FFF"/><rect x="316" y="114" width="52" height="5" rx="2.5" fill="#DCE8DC"/><rect x="316" y="126" width="41" height="4" rx="2" fill="#EDF2EC"/><rect x="316" y="136" width="45" height="4" rx="2" fill="#EDF2EC"/></g>
+  <path d="M43 139c47-3 78-47 116-40 35 6 47 39 81 35 39-4 54-42 95-34 17 3 29 14 47 15" stroke="url(#route)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <g><circle cx="65" cy="110" r="8" fill="#69A779" stroke="#FFF" stroke-width="3"/><circle cx="164" cy="99" r="8" fill="#D39B4C" stroke="#FFF" stroke-width="3"/><circle cx="259" cy="130" r="8" fill="#69A779" stroke="#FFF" stroke-width="3"/><circle cx="335" cy="101" r="8" fill="#69A779" stroke="#FFF" stroke-width="3"/></g>
+  <g><circle cx="241" cy="134" r="11" fill="#4D8291" fill-opacity=".14"/><circle cx="241" cy="134" r="5" fill="#4D8291" stroke="#FFF" stroke-width="2"/><rect x="248" y="138" width="36" height="15" rx="5" fill="#FFF"/><text x="266" y="148" text-anchor="middle" font-family="monospace" font-size="7" fill="#507B88">T-204</text></g>
+  <g><rect x="38" y="83" width="10" height="8" rx="2" fill="#4A7559"/><circle cx="43" cy="83" r="3" fill="#7EAA88"/><path d="M42 92h3l-1.5 3L42 92Z" fill="#4A7559"/><rect x="352" y="73" width="10" height="8" rx="2" fill="#4A7559"/><circle cx="357" cy="73" r="3" fill="#7EAA88"/><path d="M356 82h3l-1.5 3L356 82Z" fill="#4A7559"/></g>
+  <g font-family="monospace" font-size="6" letter-spacing=".7" fill="#8A9A8B"><text x="81" y="91">LIBRARY</text><text x="198" y="103">STUDENT HUB</text><text x="322" y="162">EAST GATE</text></g>
+  <circle cx="394" cy="27" r="3" fill="#69A779"/><circle cx="394" cy="27" r="6" stroke="#69A779" stroke-opacity=".2"/>
+</svg>

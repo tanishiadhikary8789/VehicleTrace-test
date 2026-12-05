@@ -1,115 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c1729" />
-  <title>VehicleTrace AI · Vehicle sightings</title>
-  <link rel="stylesheet" href="styles.css?v=vehicletrace-nlq-20261203" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07120e">
+<title>Campus Vision AI · Choose a workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#07120e;--panel:#0b1c15;--line:#1c392d;--ink:#e5f4ea;--muted:#9ab3a5;--green:#4ade80;--blue:#8bb5ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#17412e 0,transparent 36%),radial-gradient(ellipse at 90% 95%,#122b47 0,transparent 40%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}.wrap{width:min(1080px,calc(100% - 36px));margin:auto;padding:58px 0 40px}.brand{display:flex;align-items:center;gap:13px;color:var(--green);font-weight:800;letter-spacing:.02em}.mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid #4ade8055;border-radius:13px;background:#4ade8015;font-size:22px}.kicker{margin:45px 0 8px;color:var(--green);font:11px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}h1{max-width:720px;margin:0;font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-.045em}h1 span{color:var(--green)}.intro{max-width:650px;margin:18px 0 34px;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{position:relative;display:flex;flex-direction:column;min-height:310px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#10251b,#09150f);color:inherit;text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}.card.vehicle{background:linear-gradient(145deg,#14243b,#0c1729);border-color:#29415f}.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--green);outline:none}.vehicle:hover,.vehicle:focus-visible{border-color:var(--blue)}.number{color:var(--green);font:12px ui-monospace,monospace;letter-spacing:.1em}.vehicle .number{color:var(--blue)}.icon{margin:25px 0 12px;font-size:32px}.card h2{margin:0;font-size:25px;letter-spacing:-.025em}.card p{max-width:420px;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}.tags span{padding:5px 9px;border:1px solid #ffffff1a;border-radius:8px;color:#c7d7cc;font-size:11px}.vehicle .tags span{color:#c7d8f2}.open{margin-top:22px;color:var(--green);font-weight:700}.vehicle .open{color:var(--blue)}.note{margin-top:20px;color:#90a69a;font-size:12px}.footer{margin-top:36px;border-top:1px solid #ffffff18;padding-top:18px;color:#789082;font-size:11px}@media(max-width:720px){.wrap{padding-top:30px}.kicker{margin-top:34px}.grid{grid-template-columns:1fr}.card{min-height:275px;padding:21px}.intro{font-size:14px}}
+</style>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="VehicleTrace AI home"><span class="brand-mark">V<span>·</span></span><span>VehicleTrace<span class="brand-sub">CAMPUS VEHICLE SEARCH</span></span></a>
-    <a class="workspace-switch" href="../index.html">← All workspaces</a><div class="top-meta"><span class="event-tag">CAMPUS VISION AI HACKATHON</span><span class="problem-tag">PROBLEM 6</span></div>
-  </header>
-
-  <main id="top" class="page-shell">
-    <section class="hero">
-      <div>
-        <p class="eyebrow"><span class="pulse"></span> VEHICLE SIGHTING WORKSPACE</p>
-        <h1>Find a vehicle by<br><em>how it looks.</em></h1>
-        <p class="hero-copy">Search short campus camera clips when a license plate is blurred, unreadable, or out of view. Review every result with its track, time, camera, and visual evidence.</p>
-      </div>
-      <aside class="hero-note"><span class="note-icon">⌖</span><b>Built for human review</b><p>Vehicle type, broad colour, and within-clip motion narrow the search. The system does not claim a cross-camera identity.</p></aside>
-    </section>
-
-    <section class="connection-row" aria-live="polite">
-      <div><span id="apiLed" class="led"></span><div><b id="apiState">Inference API not connected</b><small id="apiHint">For this device, enter the public HTTPS address of the hosted Python API.</small></div></div>
-      <label class="api-url">API address<input id="apiUrl" type="url" value="" placeholder="https://your-tunnel.trycloudflare.com" autocomplete="url"><small class="api-help">Enter the public HTTPS URL provided by Cloudflare Tunnel.</small></label>
-      <label class="api-url">API key <span class="optional">only if configured on the API</span><input id="apiKey" type="password" placeholder="Paste the API_ACCESS_TOKEN" autocomplete="current-password"><small class="api-help">Kept for this browser tab. Use the same key on each device.</small></label>
-      <button id="checkApiBtn" class="button button-dark" type="button">Check API</button>
-    </section>
-
-    <section class="primary-grid">
-      <article class="panel live-panel" aria-labelledby="liveTitle">
-        <div class="panel-head"><div><p class="panel-kicker">LIVE CAMERA · BROWSER PREVIEW</p><h2 id="liveTitle">Track a live view</h2></div><span class="pill pill-live"><i></i> LIVE MODE</span></div>
-        <p class="panel-copy">Start opens the camera on the device viewing this page, even if the inference API is offline. Connect the API above to add vehicle boxes and temporary IDs.</p>
-        <div class="live-controls">
-          <label>Camera or zone<input id="liveCameraId" type="text" value="North Gate" maxlength="80" /></label>
-          <button id="startLiveBtn" class="button button-dark" type="button">Start live camera</button>
-          <button id="stopLiveBtn" class="button button-light" type="button" disabled>Stop</button>
-        </div>
-        <div class="video-frame live-frame" id="liveFrame">
-          <video id="liveVideo" autoplay muted playsinline></video>
-          <canvas id="liveOverlay" aria-hidden="true"></canvas>
-          <div class="video-placeholder" id="livePlaceholder"><span>◉</span><b>Live camera is off</b><small>Choose Start to allow camera access on this device.</small></div>
-          <span class="frame-badge" id="liveFrameBadge">WAITING</span>
-        </div>
-        <div class="status-line" id="liveStatus" role="status">Camera frames will be sent to the API address above only while live mode is running.</div>
-        <div class="result-heading"><div><p class="panel-kicker">CURRENT SESSION</p><h3>Vehicle tracks <span id="liveTrackCount" class="count-badge">0</span></h3></div><span class="muted-label">temporary IDs · this session only</span></div>
-        <div id="liveTrackList" class="track-grid empty-grid"><p class="empty-state">No live sightings yet.</p></div>
-      </article>
-
-      <article class="panel clip-panel" aria-labelledby="clipTitle">
-        <div class="panel-head"><div><p class="panel-kicker">STORED CLIP · FULL ANALYSIS</p><h2 id="clipTitle">Analyze a video</h2></div><span class="pill">YOLO + BYTETRACK</span></div>
-        <p class="panel-copy">Upload an MP4/MOV/AVI/MKV/WEBM clip. Review the annotated video and each vehicle’s temporary ID, type, approximate colour, camera, timestamps, frames seen, confidence, and evidence crop. Then search saved sightings below.</p>
-        <form id="clipForm" class="clip-form">
-          <label>Camera or zone<input id="clipCameraId" type="text" value="North Gate" maxlength="80" /></label>
-          <label>Clip start time <span class="optional">optional</span><input id="clipStartTime" type="datetime-local" /></label>
-          <label class="file-picker">Video clip<input id="clipFile" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.m4v" required /><small>MP4, MOV, AVI, MKV or WEBM · up to 200 MB</small></label>
-          <button id="analyzeBtn" class="button button-blue" type="submit">Analyze clip</button>
-        </form>
-        <div id="clipPreview" class="clip-results" hidden>
-          <div class="result-summary">Selected original clip</div>
-          <video id="originalVideo" controls playsinline preload="metadata"></video>
-        </div>
-        <div class="status-line" id="clipStatus" role="status">Choose a clip. The first analysis downloads the YOLO model weights.</div>
-        <div id="clipResults" class="clip-results" hidden>
-          <div class="result-summary" id="clipSummary"></div>
-          <video id="annotatedVideo" controls playsinline preload="metadata"></video>
-          <p class="privacy-note" id="clipPrivacy"></p>
-          <div id="clipTrackList" class="track-grid"></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel search-panel" aria-labelledby="searchTitle">
-      <div class="panel-head"><div><p class="panel-kicker">SIGHTING INDEX · SQLITE</p><h2 id="searchTitle">Search vehicles</h2></div><span class="pill">EVIDENCE INCLUDED</span></div>
-      <p class="panel-copy">Analyze a clip first to save its sightings. Then filter by vehicle type, approximate colour, camera, or clip time. Results include each track ID, timestamps, evidence crop, and frames seen.</p>
-      <form id="nlqSearchForm" class="nlq-search-form">
-        <label for="nlqQuery">Describe the vehicle you are looking for</label>
-        <div class="nlq-controls">
-          <input id="nlqQuery" type="text" maxlength="500" placeholder="e.g. blue car near North Gate in the first 30 seconds" required />
-          <button id="nlqSearchButton" class="button button-blue" type="submit">Ask VehicleTrace</button>
-        </div>
-      </form>
-      <p class="nlq-time-note">Time filters refer only to seconds within each video clip. Real-world clock times (such as 8 PM) and calendar dates are not supported.</p>
-      <div id="nlqStatus" class="status-line" role="status">Describe a vehicle to search saved sightings using natural language.</div>
-      <div id="nlqInterpretation" class="nlq-interpretation" aria-live="polite" hidden>
-        <p id="nlqFilterSummary"></p>
-        <p id="nlqTimeNote"></p>
-      </div>
-      <div id="nlqResults" class="track-grid search-results"></div>
-      <form id="searchForm" class="search-form">
-        <label>Vehicle type<select id="searchType"><option value="">Any type</option><option value="car">Car</option><option value="motorcycle">Motorcycle</option><option value="bus">Bus</option><option value="truck">Truck</option></select></label>
-        <label>Approx. colour<select id="searchColour"><option value="">Any colour</option><option>white</option><option>silver / gray</option><option>black</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>blue</option><option>purple</option><option>unknown</option></select></label>
-        <label>Camera or zone<input id="searchCamera" type="text" placeholder="e.g. North Gate" /></label>
-        <label>After (seconds in clip)<input id="searchAfter" type="number" min="0" step="1" placeholder="e.g. 20" /></label>
-        <button class="button button-dark" type="submit">Search sightings</button>
-      </form>
-      <div id="searchStatus" class="status-line" role="status">Search results are stored by the API on the computer or service that runs it.</div>
-      <div id="searchResults" class="track-grid search-results"></div>
-    </section>
-
-    <section class="method-grid">
-      <article class="method-card"><span>01</span><b>OpenCV</b><p>Reads stored clips or the live browser camera frames.</p></article>
-      <article class="method-card"><span>02</span><b>YOLO</b><p>Detects cars, motorcycles, buses, and trucks in each frame.</p></article>
-      <article class="method-card"><span>03</span><b>ByteTrack</b><p>Assigns temporary IDs within one clip or live session.</p></article>
-      <article class="method-card"><span>04</span><b>Evidence index</b><p>Saves time, camera, class, colour estimate, and vehicle crop.</p></article>
-    </section>
-
-    <footer class="disclosure"><b>PoC limits:</b> colour is approximate; detection can miss or misclassify vehicles. License plates are not read. IDs reset between clips and live sessions. Cross-camera re-identification remains future work. Natural-language search uses supported filters; time filters are clip-relative, not real-world clock times or dates. The Netlify site serves this interface; Python inference runs separately on the API host.</footer>
-  </main>
-  <script src="app.js?v=vehicletrace-video-preview-20261203" defer></script>
-</body>
-</html>
+<body><main class="wrap">
+<div class="brand"><span class="mark">C✳</span><span>CAMPUS VISION AI</span></div>
+<p class="kicker">One project · Two workspaces</p><h1>Choose the view<br>you want to <span>explore.</span></h1>
+<p class="intro">Open the campus operations dashboard or the vehicle tracking workspace. Each option keeps its own tools and layout, with a link back here.</p>
+<div class="grid">
+<a class="card" href="campus/index.html"><span class="number">WORKSPACE 01 · CAMPUS OPERATIONS</span><span class="icon">✳</span><h2>Campus Operations</h2><p>Explore the campus camera network dashboard, track review, event timeline, response queue, and operations overview.</p><div class="tags"><span>Camera network</span><span>Track review</span><span>Events & response</span></div><span class="open">Open campus dashboard →</span></a>
+<a class="card vehicle" href="vehicletrace/index.html"><span class="number">WORKSPACE 02 · VEHICLETRACE AI</span><span class="icon">⌖</span><h2>VehicleTrace AI</h2><p>Analyze a short video or connect a browser camera to detect and track vehicles, then search saved sightings.</p><div class="tags"><span>YOLO detection</span><span>ByteTrack</span><span>OpenCV</span><span>Vehicle search</span></div><span class="open">Open vehicle tracking →</span></a>
+</div>
+<p class="note">VehicleTrace live detection needs the separate Python inference API. The campus dashboard opens in its labeled PoC simulation mode until connected to a compatible service.</p>
+<footer class="footer">Campus Vision AI · Integrated PoC site</footer>
+</main></body></html>
